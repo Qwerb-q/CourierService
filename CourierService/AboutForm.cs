@@ -24,7 +24,7 @@ namespace CourierService
             developer.Text = "Разработчик: таисия";
             developer.Font = new Font("Segoe UI", 9);
             developer.ForeColor = Color.Gray;
-            developer.Location = new Point(65, 265);
+            developer.Location = new Point(65, 255);
             developer.AutoSize = true;
             Controls.Add(developer);
 
@@ -43,7 +43,7 @@ namespace CourierService
             version.Text = "Версия программы: 1.1";
             version.Font = new Font("Segoe UI", 9);
             version.ForeColor = Color.Gray;
-            version.Location = new Point(65, 245);
+            version.Location = new Point(65, 235);
             version.AutoSize = true;
             Controls.Add(version);
         }
