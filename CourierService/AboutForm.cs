@@ -20,6 +20,13 @@ namespace CourierService
             title.Location = new Point(65, 40);
             title.AutoSize = true;
             Controls.Add(title);
+            Label developer = new Label();
+            developer.Text = "Разработчик: таисия";
+            developer.Font = new Font("Segoe UI", 9);
+            developer.ForeColor = Color.Gray;
+            developer.Location = new Point(65, 265);
+            developer.AutoSize = true;
+            Controls.Add(developer);
 
             Label info = new Label();
             info.Text =
