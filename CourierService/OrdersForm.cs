@@ -23,6 +23,9 @@ namespace CourierService
 
     public class OrdersForm : Form
     {
+        private DataGridView grid;
+        private TextBox searchBox;
+
         public OrdersForm()
         {
             Text = "Список заказов";
@@ -38,9 +41,21 @@ namespace CourierService
             title.AutoSize = true;
             Controls.Add(title);
 
-            DataGridView grid = new DataGridView();
-            grid.Location = new Point(25, 85);
-            grid.Size = new Size(780, 330);
+            Label searchLabel = new Label();
+            searchLabel.Text = "Поиск по телефону:";
+            searchLabel.Location = new Point(25, 85);
+            searchLabel.AutoSize = true;
+            Controls.Add(searchLabel);
+
+            searchBox = new TextBox();
+            searchBox.Location = new Point(165, 82);
+            searchBox.Size = new Size(300, 25);
+            searchBox.TextChanged += SearchBox_TextChanged;
+            Controls.Add(searchBox);
+
+            grid = new DataGridView();
+            grid.Location = new Point(25, 125);
+            grid.Size = new Size(780, 290);
             grid.ReadOnly = true;
             grid.AllowUserToAddRows = false;
             grid.AutoSizeColumnsMode =
@@ -54,7 +69,26 @@ namespace CourierService
             grid.Columns.Add("Address", "Адрес");
             grid.Columns.Add("Phone", "Телефон");
 
-            foreach (Order order in OrderStore.Orders)
+            Controls.Add(grid);
+
+            ShowOrders(OrderStore.Orders);
+        }
+
+        private void SearchBox_TextChanged(object sender, EventArgs e)
+        {
+            string search = searchBox.Text.Trim();
+
+            List<Order> filteredOrders = OrderStore.Orders.FindAll(
+                order => (order.Phone ?? "").Contains(search));
+
+            ShowOrders(filteredOrders);
+        }
+
+        private void ShowOrders(List<Order> orders)
+        {
+            grid.Rows.Clear();
+
+            foreach (Order order in orders)
             {
                 grid.Rows.Add(
                     order.Id,
@@ -63,8 +97,6 @@ namespace CourierService
                     order.Address,
                     order.Phone);
             }
-
-            Controls.Add(grid);
         }
     }
 }
