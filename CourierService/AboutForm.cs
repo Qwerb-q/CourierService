@@ -32,6 +32,31 @@ namespace CourierService
             info.Location = new Point(65, 105);
             info.Size = new Size(330, 130);
             Controls.Add(info);
+            Label version = new Label();
+            version.Text = "Версия программы: 1.1";
+            version.Font = new Font("Segoe UI", 9);
+            version.ForeColor = Color.Gray;
+            version.Location = new Point(65, 245);
+            version.AutoSize = true;
+            Controls.Add(version);
+        }
+
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // AboutForm
+            // 
+            this.ClientSize = new System.Drawing.Size(282, 253);
+            this.Name = "AboutForm";
+            this.Load += new System.EventHandler(this.AboutForm_Load);
+            this.ResumeLayout(false);
+
+        }
+
+        private void AboutForm_Load(object sender, System.EventArgs e)
+        {
+
         }
     }
 }
